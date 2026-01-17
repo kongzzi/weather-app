@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>날씨 앱</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <main class="main">
+      <!-- 왼쪽: 도시 선택 + 현재 날씨 -->
+      <aside class="left-panel">
+        <header class="header">
+          <h1>날씨</h1>
+          <div class="city-selector">
+            <select id="citySelect">
+              <option value="">도시를 선택하세요</option>
+            </select>
+          </div>
+        </header>
+
+        <section class="current-weather" id="currentWeather">
+          <div class="weather-icon" id="weatherIcon">--</div>
+          <div class="temperature" id="temperature">--°</div>
+          <div class="weather-status" id="weatherStatus">--</div>
+          <div class="weather-details">
+            <div class="detail">
+              <span class="label">습도</span>
+              <span class="value" id="humidity">--%</span>
+            </div>
+            <div class="detail">
+              <span class="label">강수확률</span>
+              <span class="value" id="precipitation">--%</span>
+            </div>
+            <div class="detail">
+              <span class="label">풍속</span>
+              <span class="value" id="windSpeed">--m/s</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 오른쪽: 시간별 예보 -->
+      <div class="right-panel">
+        <!-- 오늘 시간별 예보 -->
+        <section class="forecast-section">
+          <h2>오늘</h2>
+          <div class="forecast-cards" id="todayForecast">
+            <p class="placeholder">도시를 선택하면 시간별 예보가 표시됩니다.</p>
+          </div>
+        </section>
+
+        <!-- 내일 시간별 예보 -->
+        <section class="forecast-section">
+          <h2>내일</h2>
+          <div class="forecast-cards" id="tomorrowForecast">
+            <p class="placeholder">도시를 선택하면 시간별 예보가 표시됩니다.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 로딩 오버레이 -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- 에러 메시지 -->
+    <div class="error" id="error">
+      <p id="errorMessage"></p>
+      <button id="retryBtn">다시 시도</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
